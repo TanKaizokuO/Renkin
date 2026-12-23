@@ -1,5 +1,5 @@
 ---
-renkintialized: true
+RENKIN_initialized: true
 ---
 
 # PRODUCT.md
