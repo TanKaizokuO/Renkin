@@ -35,7 +35,7 @@
 
 ## Core Logic & Data Flow
 1. **Command Routing:** User input via the `RENKIN` CLI command is intercepted by `bin/cli.js`. The entry point parses arguments, validates them against the supported command list in `src/commands.js`, and routes execution to the respective module in `src/`.
-2. **Context Initialization & Validation:** The `init` command uses Node's `readline` to prompt the user interactively, generating `PRODUCT.md` and `DESIGN.md` in the user's working directory. For all subsequent commands, `cli.js` intercepts the execution to ensure these context files exist and contain the `renkin_initialized: true` flag. 
+2. **Context Initialization & Validation:** The `init` command uses Node's `readline` to prompt the user interactively, generating `PRODUCT.md` and `DESIGN.md` in the user's working directory. For all subsequent commands, `cli.js` intercepts the execution to ensure these context files exist and contain the `RENKIN_initialized: true` flag. 
 3. **Atomic File Operations:** When generating or modifying core context files (like during `init`), the application writes to temporary files (e.g., `PRODUCT.tmp`) and uses atomic renames to prevent partial or corrupted state.
 
 ## Environment & Setup
@@ -49,6 +49,5 @@
 - **Separation of Concerns:** Routing and argument validation strictly live in the `bin/` layer, while business logic and filesystem operations are encapsulated in `src/`.
 
 ## Known Issues / Debt
-- **Initialization Typo:** There is a known typo (`renkintialized: true`) in `bin/cli.js` and `PRODUCT.md` initialization that currently needs to be fixed to `renkin_initialized: true`.
 - **Regex-based Parsing:** The CSS/HTML analysis for extraction in `rules.js` and `extraction.js` uses regex, which is prone to false positives compared to proper AST parsing.
 - **Redundant Code:** `detector.mjs` may be redundant and superseded by `rules.js`, pending cleanup.

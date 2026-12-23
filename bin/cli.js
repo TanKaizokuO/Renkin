@@ -32,7 +32,9 @@ function main() {
     let isInitialized = false;
     if (fs.existsSync(productPath)) {
       const productContent = fs.readFileSync(productPath, 'utf-8');
-      if (productContent.includes('renkintialized: true')) {
+      // Also accept the pre-rename 'renkin_initialized' and the old 'renkintialized' typo so existing projects keep passing.
+      const markers = ['RENKIN_initialized: true', 'renkin_initialized: true', 'renkintialized: true'];
+      if (markers.some((marker) => productContent.includes(marker))) {
         isInitialized = true;
       }
     }
