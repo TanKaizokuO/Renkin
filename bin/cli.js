@@ -40,7 +40,7 @@ function main() {
     }
 
     if (!isInitialized) {
-      console.error(`Error: Missing Context. Please run 'renkint' to establish the foundational design context first.`);
+      console.error(`Error: Missing Context. Please run 'RENKIN init' to establish the foundational design context first.`);
       process.exit(1);
     }
   }
