@@ -105,4 +105,4 @@ Contributions are always welcome! If you'd like to improve this project, please 
 
 ## License
 
-Distributed under the **ISC** License. See `package.json` for more information.
+Distributed under the **ISC** License. See [LICENSE](LICENSE).
